@@ -89,13 +89,3 @@ docker-compose.yml   Local PostgreSQL service
 nginx/               Reverse proxy example
 ecosystem.config.cjs PM2 process example
 ```
-
-## Project scope and engineering notes
-
-> **Project focus:** Attendance and leave-management application with role-based workflows, PostgreSQL persistence and audit history.
-
-The GitHub Pages demo is sample-data-only and does not persist changes or connect to the API. Production use requires a configured backend, database, secrets and access controls.
-
-### Verification status
-
-Build, automated tests, accessibility, responsive behaviour, deployment availability and Lighthouse metrics must be recorded from an actual run. No score or live availability is asserted until measured.
