@@ -17,6 +17,9 @@ concurrency:
 jobs:
   build:
     name: Build and validate
+    permissions:
+      contents: read
+      pages: write
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
