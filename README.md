@@ -1,5 +1,7 @@
 # PM Core Attendance & Leave Management
 
+[![Pages deployment](https://github.com/damnsunnyy/Attendance-Desk/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/damnsunnyy/Attendance-Desk/actions/workflows/pages.yml)
+
 **Live demo:** [https://damnsunnyy.github.io/Attendance-Desk/](https://damnsunnyy.github.io/Attendance-Desk/)
 
 > **Demo only:** The Pages site uses sample data and simulated actions; it is not connected to the attendance API or a database. Changes in the demo are not saved, and the demo must not be used for real employee records.
@@ -20,7 +22,7 @@ Private, local-first attendance and leave management workspace for the PM Core d
 
 Requirements: Node.js 20+ and Docker Desktop (or an existing PostgreSQL 16 database).
 
-1. Copy `.env.example` to `.env`. Change both JWT secrets and the initial administrator password before using the system.
+1. Copy `.env.example` to `.env`. Generate two distinct random JWT secrets of at least 32 characters and set a unique administrator password of at least 16 characters. The API refuses placeholder or weak secrets.
 2. Start PostgreSQL with `docker compose up -d db`.
 3. Install dependencies with `npm install`.
 4. Create the schema using `npm run migrate`.
@@ -30,9 +32,19 @@ Requirements: Node.js 20+ and Docker Desktop (or an existing PostgreSQL 16 datab
 
 For a containerized local preview instead, run `docker compose up --build` after creating `.env`, then open `http://localhost:8080`. This starts PostgreSQL, the API + built UI, and Nginx.
 
-Initial local seed credentials come from `.env`: `admin@pmcore.local` / `ChangeMe123!`. Change the seed password before using the environment outside a private local preview. The seed command does not overwrite an existing account.
+The initial administrator email and password are read from `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in `.env`. The seed command refuses placeholder or short passwords and does not overwrite an existing account. Never publish your local `.env` file.
 
 The API listens on port 4000. Vite forwards `/api` calls to it in development. `npm run build && npm start` serves the built frontend from Express. The default Docker Compose file starts PostgreSQL; `Dockerfile` builds a single app container. SMTP is optional and disabled unless `SMTP_HOST` and `SMTP_FROM` are configured. In-app notifications work without SMTP.
+
+## Engineering checks
+
+```bash
+npm ci
+npm run check:server
+npm run build
+```
+
+The GitHub Actions workflow validates every backend JavaScript file, checks the credential safeguards, builds the Vite site, and deploys Pages in a separate job so the uploaded artifact is available to the deploy step. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
 ## First setup workflow
 
