@@ -11,7 +11,8 @@
     "deploy": "npm run build && gh-pages -d dist",
     "start": "node server/src/index.js",
     "migrate": "node server/src/migrate.js",
-    "seed": "node server/src/seed.js"
+    "seed": "node server/src/seed.js",
+    "check:server": "node scripts/check-server.mjs"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
