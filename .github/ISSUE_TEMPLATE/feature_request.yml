@@ -1,0 +1,29 @@
+name: Feature request
+description: Propose a focused workflow improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Employee experience
+        - Manager workflow
+        - Admin controls
+        - Reporting
+        - Security and audit
+    validations:
+      required: true
