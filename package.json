@@ -12,7 +12,8 @@
     "start": "node server/src/index.js",
     "migrate": "node server/src/migrate.js",
     "seed": "node server/src/seed.js",
-    "check:server": "node scripts/check-server.mjs"
+    "check:server": "node scripts/check-server.mjs",
+    "test:server": "node --test server/src/services/calendar.test.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
